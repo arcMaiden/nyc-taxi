@@ -1,0 +1,30 @@
+digraph Flow {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.4, ranksep=0.5];
+  node [shape=box, style=rounded, fontname="DejaVu Sans", fontsize=12];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  parquet [label="Parquet TLC"];
+  csv [label="CSV зон"];
+  staging [label="staging_trips"];
+  check [label="Проверка данных", shape=diamond];
+  refs [label="Справочники"];
+  trips [label="trips"];
+  charges [label="trip_charges"];
+  audit [label="audit_log"];
+  view [label="v_trip_report"];
+  operational [label="v_trips_operational"];
+  mv [label="mv_zone_daily_summary"];
+  export [label="pandas / CSV"];
+  parquet -> staging -> check;
+  csv -> refs -> check;
+  check -> trips [label="верные строки"];
+  check -> charges;
+  check -> staging [label="ошибки остаются"];
+  trips -> operational;
+  trips -> view;
+  charges -> view;
+  trips -> mv;
+  charges -> mv;
+  charges -> audit;
+  trips -> audit [label="UPDATE / DELETE"];
+  mv -> export;
+}

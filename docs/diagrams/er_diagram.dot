@@ -1,0 +1,21 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor="white", nodesep=0.4, ranksep=0.8];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#666666"];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  boroughs [label="{boroughs|PK borough_id\lborough_name\l}"];
+  service_zones [label="{service_zones|PK service_zone_id\lservice_zone_name\l}"];
+  taxi_zones [label="{taxi_zones|PK location_id\lFK borough_id\lFK service_zone_id\lzone_name\l}"];
+  vendors [label="{vendors|PK vendor_id\lvendor_name\l}"];
+  rate_codes [label="{rate_codes|PK rate_code_id\ldescription\l}"];
+  payment_types [label="{payment_types|PK payment_type_id\ldescription\l}"];
+  trips [label="{trips|PK trip_id\lFK vendor_id\lFK rate_code_id\lFK payment_type_id\lFK pickup_location_id\lFK dropoff_location_id\lpickup_datetime\ldropoff_datetime\lpassenger_count\ltrip_distance\lstore_and_fwd_flag\l}"];
+  trip_charges [label="{trip_charges|PK, FK trip_id\lfare_amount\lextra\lmta_tax\ltip_amount\ltolls_amount\limprovement_surcharge\lcongestion_surcharge\lairport_fee\ltotal_amount\l}"];
+  boroughs -> taxi_zones [label="1:N"];
+  service_zones -> taxi_zones [label="1:N"];
+  taxi_zones -> trips [label="1:N pickup"];
+  taxi_zones -> trips [label="1:N dropoff"];
+  vendors -> trips [label="1:N"];
+  rate_codes -> trips [label="1:N"];
+  payment_types -> trips [label="1:N"];
+  trips -> trip_charges [label="1:0..1"];
+}
